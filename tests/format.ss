@@ -46,6 +46,12 @@
              (list "tool.sps" '("--width" "20") (string-append "#! /usr/bin/env scheme-script\n" body)
                    "#! /usr/bin/env scheme-script\n(let ([x 1])\n  (+ x 2))\n")
              (list "e" '() "#!/usr/bin/env scheme-script" shebang)
+             (list "if-aligned.ss" '()
+                   "(if ready?\n(go)\n(wait))\n"
+                   "(if ready?\n    (go)\n    (wait))\n")
+             (list "if-body.ss" '()
+                   "(if ready?\n  (go)\n  (wait))\n"
+                   "(if ready?\n  (go)\n  (wait))\n")
              (list "empty.e" '() "" "")))
 
      (for-each mkdir (list root install (string-append install "/lib")

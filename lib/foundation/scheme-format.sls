@@ -345,6 +345,13 @@
            [(not f) (list 0)]
            [(and (< i n) (memv (string-ref s i) '(#\) #\])))
             (list (frame-col f))]                ; a closer under its opener
+           ;; An if whose test shares the opening line can align both
+           ;; branches under the test. Recover a missing indent there,
+           ;; but keep either legal stop when the author chose one.
+           [(and (equal? (frame-op f) "if") (memv (frame-count f) '(2 3))
+                 (< i n) (not (char=? (string-ref s i) #\;))
+                 (<= i (frame-col f)) (pair? (cdr (frame-stops f))))
+            (cdr (frame-stops f))]
            [else (frame-stops f)]))]))
 
   (define (reindent s col)

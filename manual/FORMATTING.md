@@ -17,6 +17,10 @@ aligned beneath the first argument when it shares the opener's line:
                          param3)
 ```
 
+When an `if` test starts on the opening line, a branch at or to the left of
+the opening parenthesis aligns under the test. Branches already indented
+two columns past the opener keep that indentation.
+
 Tab cycles through the available stops, beginning with the nearest stop to the
 right and wrapping around. On a blank line it inserts enough spaces to reach
 the chosen stop.
